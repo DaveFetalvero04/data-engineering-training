@@ -65,3 +65,62 @@ print(df.columns)
 
 print("\nData Types:")
 print(df.dtypes)
+
+query_max_min = """
+    SELECT
+        MAX(OrderDate) AS EarliestOrderDate,
+        MIN(OrderDate) AS LatestOrderDate,
+        COUNT(OrderID) AS TotalOrders
+    FROM dbo.SalesOrders;
+   
+"""
+
+df_max_min = pd.read_sql_query(query_max_min, connection)
+print(df_max_min)
+
+query_status = """
+SELECT
+	COUNT(Status) AS CountStatus,
+    Status
+FROM dbo.SalesOrders 
+GROUP BY Status;
+
+"""
+df_status = pd.read_sql_query(query_status, connection)
+print(df_status)
+
+query_Q3_orders = """
+SELECT
+	COUNT(OrderID) AS Q3Orders
+FROM dbo.SalesOrders
+WHERE	OrderDate >= '2026-07-01' AND
+		OrderDate <= '2026-10-01'
+
+"""
+df_Q3_orders = pd.read_sql_query(query_Q3_orders, connection)
+print(df_Q3_orders)
+
+query_Q3_count = """
+SELECT
+	COUNT(OrderID),
+	Status
+FROM dbo.SalesOrders
+WHERE	OrderDate >= '2026-07-01' AND
+		OrderDate <= '2026-10-01'
+GROUP BY Status
+
+"""
+df_Q3_count = pd.read_sql_query(query_Q3_count, connection)
+print(df_Q3_count)
+
+query_duplicate_OrderID = """
+SELECT
+	OrderID,
+	COUNT(*) AS CountOrderID
+FROM dbo.SalesOrders
+GROUP BY OrderID
+HAVING COUNT(*) > 1
+
+"""
+df_duplicate_OrderID = pd.read_sql_query(query_duplicate_OrderID, connection)
+print(df_duplicate_OrderID)
